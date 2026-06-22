@@ -6,9 +6,9 @@ const app = express();
 app.set('trust proxy', 1);
 app.use(express.json());
 
-const PORT = process.env.PORT || 3002;
-const API_KEY = process.env.API_KEY || 'your-secret-api-key';
-const DEVICE_TOKEN = process.env.DEVICE_TOKEN || 'your-device-bearer-token';
+const PORT = 3002;
+const API_KEY = 'your-secret-api-key';
+const DEVICE_TOKEN = 'your-device-bearer-token';
 
 // ==========================================
 // 1. Backend Rate Limiting
@@ -32,6 +32,10 @@ const THROTTLE_MS = 5000; // 5 seconds cool-down throttling
 // ==========================================
 const authenticateDevice = (req, res, next) => {
   const authHeader = req.headers.authorization;
+  // ADD THESE TWO LOGS
+  console.log(`[Auth Check] Request from IP: ${req.ip}`);
+  console.log(`[Auth Check] Provided Header: '${authHeader}' | Expected: 'Bearer ${DEVICE_TOKEN}'`);
+  
   if (authHeader && authHeader === `Bearer ${DEVICE_TOKEN}`) {
     next();
   } else {
